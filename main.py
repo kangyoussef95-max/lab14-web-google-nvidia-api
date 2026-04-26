@@ -15,6 +15,8 @@ load_dotenv()
 
 # The client gets the API key from the environment variable `GOOGLE_API_KEY`.
 api_key = os.getenv("GOOGLE_API_KEY")
+
+# We create a client object that will be used to interact with the GenAI API.
 client = genai.Client(api_key=api_key)
 
 
@@ -24,5 +26,5 @@ response = client.models.generate_content(
   	contents="Imagine a dialog between a human and a snarky AI - 5 interactions. Innteractions are 3 sentences maximum."
 )
 
-
+# The response is a Python object that contains the generated content and metadata.
 print(response.text)
