@@ -19,12 +19,31 @@ api_key = os.getenv("GOOGLE_API_KEY")
 # We create a client object that will be used to interact with the GenAI API.
 client = genai.Client(api_key=api_key)
 
+# Stream vs non-streaming response:
+STREAM_ON = True
 
-# Generate content with the Gemini 3 Flash Preview model.
-response = client.models.generate_content(
-    model="gemini-3-flash-preview",
-  	contents="Imagine a dialog between a human and a snarky AI - 5 interactions. Innteractions are 3 sentences maximum."
-)
+# Gemini Model
+MODEL = "gemini-3-flash-preview"
+# Prompt
+PROMPT = "Imagine a dialog between a human and a snarky AI - 5 interactions. Interactions are 3 sentences maximum."
 
-# The response is a Python object that contains the generated content and metadata.
-print(response.text)
+def main():
+  # Generate content with the Gemini 3 Flash Preview model.
+  if STREAM_ON:
+    # If streaming is on, we will receive an iterator that yields parts of the response as they are generated.
+    for chunk in client.models.generate_content_stream(
+        model=MODEL,
+        contents=PROMPT
+    ):
+      print(chunk.text, end='', flush=True)  # flush=True makes it print immediately
+  else:
+    response = client.models.generate_content(
+        model=MODEL,
+        contents=PROMPT
+   ) 
+    # The response is a Python object that contains the generated content and metadata.
+    print(response.text)
+
+
+if __name__ == "__main__":
+  main()
