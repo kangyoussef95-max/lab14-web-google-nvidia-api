@@ -60,6 +60,26 @@ python main.py
 
 The script will load your API key from the `.env` file and generate content using the Gemini model.
 
+### Streaming Mode
+
+The application supports both **streaming** and **non-streaming** response modes:
+
+- **Streaming (default)**: Responses are generated and displayed in real-time as chunks arrive from the API. This provides a more interactive experience where you see the AI's response appearing word by word.
+  
+- **Non-streaming**: The application waits for the complete response before displaying it all at once.
+
+To toggle between modes, modify the `STREAM_ON` variable in `main.py`:
+
+```python
+STREAM_ON = True   # Enable streaming (see response in real-time)
+STREAM_ON = False  # Disable streaming (wait for complete response)
+```
+
+#### Why Use Streaming?
+- **Real-time feedback**: See the AI's response as it's being generated
+- **Better perceived performance**: Users don't have to wait for the entire response before seeing content
+- **Lower latency**: Partial results appear immediately
+
 ## Project Structure
 
 - `main.py` - Main application script
