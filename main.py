@@ -1,5 +1,13 @@
-from google import genai
 import os
+
+# We are importing Google's GenAI module, which is a locally installed python library.
+# That library is what will connect your application to their genai web api on their servers. 
+# It provides higher level function and utilities.
+# Documentation:
+# https://googleapis.github.io/python-genai/
+from google import genai
+
+# Helper library to load environment variables from a .env file into the process's environment.
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
