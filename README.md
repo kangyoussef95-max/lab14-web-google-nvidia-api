@@ -1,114 +1,167 @@
-# Google AI Gemini Project
+# Lab 12 - API and GenAI Python Programs
 
-A Python project that uses the Google Gemini API to generate creative content via the `google-genai` library.
+This repository contains three independent Python programs:
+
+1. A REST Countries client that fetches country information from a public Web API.
+2. A Google Gemini example that generates text with the `google-genai` SDK.
+3. An NVIDIA-hosted model example that uses the OpenAI-compatible API.
+
+Each script can be run on its own. They share one Python environment and one `requirements.txt` file.
+
+## Project Layout
+
+- `country-webapi.py` - Country info lookup using https://restcountries.com
+- `google-genai.py` - Text generation with Google Gemini
+- `nvidia-ai.py` - Text generation with NVIDIA Integrate API
+- `requirements.txt` - Shared dependencies
+- `.env.example` - Environment variable template
 
 ## Prerequisites
 
-- Python 3.8 or higher
-- A Google API key from [Google AI Studio](https://aistudio.google.com/app/apikey)
+- Python 3.8+
+- `pip`
+- API keys for the GenAI scripts:
+   - `GOOGLE_API_KEY` from Google AI Studio
+   - `NVIDIA_API_KEY` from NVIDIA Build
 
-## Setup Instructions
+## Setup
 
-### 1. Get Your Google API Key
+### 1. Create and activate a virtual environment
 
-1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
-2. Click **"Create API Key"** button
-3. Select the project where you want to create the key (or create a new one)
-4. Copy the generated API key
+macOS/Linux:
 
-### 2. Configure the Environment Variables
-
-1. Copy the `.env.example` file to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-
-2. Open the `.env` file and replace `your_api_key_here` with your actual Google API key:
-   ```bash
-   GOOGLE_API_KEY="your_actual_api_key_here"
-   ```
-
-   **Important:** The `.env` file is listed in `.gitignore` and will never be committed to Git, keeping your API key safe.
-
-### 3. Create and Activate the Virtual Environment
-
-**On macOS/Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**On Windows:**
+Windows:
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### 2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Application
+### 3. Configure environment variables
 
-With the virtual environment activated, run:
+Copy the template and edit your keys:
 
 ```bash
-python main.py
+cp .env.example .env
 ```
 
-The script will load your API key from the `.env` file and generate content using the Gemini model.
+Example `.env` values:
 
-### Streaming Mode
+```env
+GOOGLE_API_KEY=your_google_api_key
+NVIDIA_API_KEY=your_nvidia_api_key
 
-The application supports both **streaming** and **non-streaming** response modes:
-
-- **Streaming (default)**: Responses are generated and displayed in real-time as chunks arrive from the API. This provides a more interactive experience where you see the AI's response appearing word by word.
-  
-- **Non-streaming**: The application waits for the complete response before displaying it all at once.
-
-To toggle between modes, modify the `STREAM_ON` variable in `main.py`:
-
-```python
-STREAM_ON = True   # Enable streaming (see response in real-time)
-STREAM_ON = False  # Disable streaming (wait for complete response)
+# Optional NVIDIA overrides
+NVIDIA_MODEL=qwen/qwen3-coder-480b-a35b-instruct
+NVIDIA_PROMPT=Your custom prompt
+NVIDIA_STREAM=true
 ```
 
-#### Why Use Streaming?
-- **Real-time feedback**: See the AI's response as it's being generated
-- **Better perceived performance**: Users don't have to wait for the entire response before seeing content
-- **Lower latency**: Partial results appear immediately
+## Program 1: Country Web API Client
 
-## Project Structure
+Script: `country-webapi.py`
 
-- `main.py` - Main application script
-- `requirements.txt` - Python dependencies
-- `.env` - Environment variables (not committed to Git)
-- `.env.example` - Template for environment variables
-- `.gitignore` - Git ignore rules
-- `README.md` - This file
+### What it does
+
+- Prompts for a country name.
+- Calls the REST Countries API (`/v3.1/name/{country}`).
+- Prints basic information such as name, capital, population, currencies, and flag description.
+- Loops until the user decides to stop.
+
+### Run
+
+```bash
+python country-webapi.py
+```
+
+### Notes
+
+- No API key is required.
+- Requires internet access.
+
+## Program 2: Google Gemini Example
+
+Script: `google-genai.py`
+
+### What it does
+
+- Loads `GOOGLE_API_KEY` from the environment.
+- Uses `google-genai` and the model `gemini-3-flash-preview`.
+- Sends a fixed prompt and prints the model response.
+- Supports streaming output (enabled by default in the script).
+
+### Run
+
+```bash
+python google-genai.py
+```
+
+### Configuration in code
+
+Inside the script:
+
+- `STREAM_ON = True` enables streaming mode.
+- `MODEL` controls which Gemini model is used.
+- `PROMPT` defines the prompt text.
+
+## Program 3: NVIDIA Integrate API Example
+
+Script: `nvidia-ai.py`
+
+### What it does
+
+- Loads `NVIDIA_API_KEY` from environment variables (or `.env`).
+- Uses the OpenAI Python client with NVIDIA's compatible endpoint.
+- Sends a chat completion request and streams generated tokens.
+- Allows model, prompt, and streaming mode override through environment variables.
+
+### Run
+
+```bash
+python nvidia-ai.py
+```
+
+### Environment variables
+
+- `NVIDIA_API_KEY` (required)
+- `NVIDIA_MODEL` (optional)
+- `NVIDIA_PROMPT` (optional)
+- `NVIDIA_STREAM` (optional, true/false)
 
 ## Troubleshooting
 
-### Virtual Environment Issues
-- Make sure you're in the correct directory before running `source .venv/bin/activate`
-- If the command doesn't work, verify that Python 3 is installed: `python3 --version`
+### Import errors
 
-### API Key Issues
-- Ensure your `.env` file contains the correct key format: `GOOGLE_API_KEY="your_key_here"`
-- Verify the `.env` file is in the project root directory
-- Check that you're not accidentally modifying `.env.example` (only use `.env`)
-
-### Missing Dependencies
-If you get import errors, make sure you've activated the virtual environment and installed all dependencies:
 ```bash
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Notes
+### Missing key errors
 
-- The `.env` file should **never** be committed to version control
-- Always use `.env.example` as a template for sharing configuration structure with team members
-- Keep your API key private and never share it publicly
+- Verify `.env` exists in project root.
+- Verify variable names match exactly:
+   - `GOOGLE_API_KEY`
+   - `NVIDIA_API_KEY`
+
+### Connection or timeout issues
+
+- Check internet connectivity.
+- Retry the command after a few seconds.
+- For NVIDIA, confirm your key and selected model are available to your account.
+
+## Security Notes
+
+- Keep `.env` private and never commit real API keys.
+- Use `.env.example` for shared configuration format only.
