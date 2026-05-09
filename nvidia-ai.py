@@ -5,14 +5,13 @@ import dotenv
 # This program demonstrates how to use the OpenAI Python client to interact with NVIDIA's integrated API for free AI models.
 # It loads the API key from an environment variable, sends a prompt to a specified model,
 # and prints the response in a streaming manner.
+# For this to work, you need to set the NVIDIA_API_KEY environment variable 
+# with your API key from https://build.nvidia.com/models
 
 from openai import OpenAI
 
-
 def main():
   # Load NVIDIA API key from environment variable
-  # For this to work, you need to set the NVIDIA_API_KEY environment variable 
-  # with your API key from https://build.nvidia.com/models
   # For example, in bash:
   #   export NVIDIA_API_KEY='your_api_key_here'
   # Or, if you have a .env file, you may source it before running this script
@@ -33,8 +32,10 @@ def main():
       print("  export NVIDIA_API_KEY='your_api_key_here'")
       sys.exit(1)
 
-  # model_name = "qwen/qwen3-coder-480b-a35b-instruct",
-  model_name = os.getenv("NVIDIA_MODEL", "qwen/qwen3-coder-480b-a35b-instruct")
+# model_name = "qwen/qwen3-coder-480b-a35b-instruct",
+  model_name = "mistralai/mistral-large-3-675b-instruct-2512" 
+#  model_name = "minimaxai/minimax-m2.7"
+
   prompt = os.getenv("NVIDIA_PROMPT", "Imagine a dialog between a human and an AI - 5 interactions. Make the AI snarky. Interactions are 3 sentences maximum.")
   stream_mode = os.getenv("NVIDIA_STREAM", "true").lower() in {"1", "true", "yes", "y"}
 
@@ -54,8 +55,9 @@ def main():
     temperature=1,
     top_p=0.95,
     max_tokens=256,
-    extra_body={"chat_template_kwargs": {"thinking": False}},
-    stream=True
+    # max_completion_tokens=4096,
+    stream=True,
+    timeout=60, # Set a longer timeout for the request to allow for slower responses
   )
 
   got_any_token = False
@@ -71,7 +73,6 @@ def main():
     
   print("\nDone.", flush=True)
 
-
 if __name__ == "__main__":
   try:
     main()
@@ -79,6 +80,3 @@ if __name__ == "__main__":
     print(f"An error occurred: {e}")
     
 sys.exit(1)
-
-
-

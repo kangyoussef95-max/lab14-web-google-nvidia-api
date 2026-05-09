@@ -18,6 +18,9 @@ __pycache__/
 .env
 .env.*
 
+# ChromaDB persistent storage
+chroma_db/
+
 # OS/editor files
 .DS_Store
 .vscode/

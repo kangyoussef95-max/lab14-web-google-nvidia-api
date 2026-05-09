@@ -1,4 +1,7 @@
+python-dotenv
 requests
 openai>=1.0.0
 google-genai
-python-dotenv
+
+chromadb
+sentence-transformers

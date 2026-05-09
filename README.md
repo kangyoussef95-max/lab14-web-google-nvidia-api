@@ -1,26 +1,34 @@
-# Lab 12 - API and GenAI Python Programs
+# Lab 14 - Web API, GenAI, and RAG Python Apps
 
-This repository contains three independent Python programs:
+This repository now contains several standalone Python applications:
 
-1. A REST Countries client that fetches country information from a public Web API.
-2. A Google Gemini example that generates text with the `google-genai` SDK.
-3. An NVIDIA-hosted model example that uses the OpenAI-compatible API.
+1. REST API client example (`country-webapi.py`)
+2. Direct Google Gemini examples (simple + long-context needle-in-a-haystack)
+3. Direct NVIDIA examples (simple + long-context needle-in-a-haystack)
+4. RAG examples with local embeddings + ChromaDB (Google and NVIDIA generation)
 
-Each script can be run on its own. They share one Python environment and one `requirements.txt` file.
+All scripts share one Python environment and one `requirements.txt` file.
 
 ## Project Layout
 
-- `country-webapi.py` - Country info lookup using https://restcountries.com
-- `google-genai.py` - Text generation with Google Gemini
-- `nvidia-ai.py` - Text generation with NVIDIA Integrate API
+- `country-webapi.py` - Country information lookup using https://restcountries.com
+- `google-genai.py` - Simple Gemini generation demo
+- `nvidia-ai.py` - Simple NVIDIA Integrate API generation demo (OpenAI-compatible client)
+- `ask_norag_google.py` - Long-context prompt test with Google (no retrieval)
+- `ask_norag_nvidia.py` - Long-context prompt test with NVIDIA (no retrieval)
+- `ask_rag_google.py` - RAG pipeline with local embeddings + ChromaDB, generation with Google
+- `ask_rag_nvidia.py` - RAG pipeline with local embeddings + ChromaDB, generation with NVIDIA
+- `docs/` - Source texts used by the demos
+- `chroma_db/` - Persistent local vector database for RAG runs
 - `requirements.txt` - Shared dependencies
 - `.env.example` - Environment variable template
 
 ## Prerequisites
 
-- Python 3.8+
+- Python 3.10+
 - `pip`
-- API keys for the GenAI scripts:
+- Internet access (API calls and initial model downloads)
+- API keys for GenAI scripts:
    - `GOOGLE_API_KEY` from Google AI Studio
    - `NVIDIA_API_KEY` from NVIDIA Build
 
@@ -50,118 +58,75 @@ pip install -r requirements.txt
 
 ### 3. Configure environment variables
 
-Copy the template and edit your keys:
-
 ```bash
 cp .env.example .env
 ```
 
-Example `.env` values:
+Then set your real keys in `.env`.
 
-```env
-GOOGLE_API_KEY=your_google_api_key
-NVIDIA_API_KEY=your_nvidia_api_key
+## Run Each Application
 
-# Optional NVIDIA overrides
-NVIDIA_MODEL=qwen/qwen3-coder-480b-a35b-instruct
-NVIDIA_PROMPT=Your custom prompt
-NVIDIA_STREAM=true
-```
-
-## Program 1: Country Web API Client
-
-Script: `country-webapi.py`
-
-### What it does
-
-- Prompts for a country name.
-- Calls the REST Countries API (`/v3.1/name/{country}`).
-- Prints basic information such as name, capital, population, currencies, and flag description.
-- Loops until the user decides to stop.
-
-### Run
+### REST Countries API
 
 ```bash
 python country-webapi.py
 ```
 
-### Notes
-
-- No API key is required.
-- Requires internet access.
-
-## Program 2: Google Gemini Example
-
-Script: `google-genai.py`
-
-### What it does
-
-- Loads `GOOGLE_API_KEY` from the environment.
-- Uses `google-genai` and the model `gemini-3-flash-preview`.
-- Sends a fixed prompt and prints the model response.
-- Supports streaming output (enabled by default in the script).
-
-### Run
+### Simple Google Gemini
 
 ```bash
 python google-genai.py
 ```
 
-### Configuration in code
-
-Inside the script:
-
-- `STREAM_ON = True` enables streaming mode.
-- `MODEL` controls which Gemini model is used.
-- `PROMPT` defines the prompt text.
-
-## Program 3: NVIDIA Integrate API Example
-
-Script: `nvidia-ai.py`
-
-### What it does
-
-- Loads `NVIDIA_API_KEY` from environment variables (or `.env`).
-- Uses the OpenAI Python client with NVIDIA's compatible endpoint.
-- Sends a chat completion request and streams generated tokens.
-- Allows model, prompt, and streaming mode override through environment variables.
-
-### Run
+### Simple NVIDIA Integrate API
 
 ```bash
 python nvidia-ai.py
 ```
 
-### Environment variables
+### No-RAG Long-Context Prompts
 
-- `NVIDIA_API_KEY` (required)
-- `NVIDIA_MODEL` (optional)
-- `NVIDIA_PROMPT` (optional)
-- `NVIDIA_STREAM` (optional, true/false)
+```bash
+python ask_norag_google.py
+python ask_norag_nvidia.py
+```
+
+### RAG Pipelines (Local Embeddings + ChromaDB)
+
+```bash
+python ask_rag_google.py
+python ask_rag_nvidia.py
+```
+
+## Notes on RAG Scripts
+
+- RAG scripts use local sentence-transformer embeddings (`all-MiniLM-L6-v2`).
+- The first run may download the embedding model.
+- ChromaDB is persistent in `./chroma_db`, so indexing can be reused across runs.
 
 ## Troubleshooting
 
-### Import errors
+### Missing imports or package errors
 
 ```bash
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Missing key errors
+### Missing API key errors
 
 - Verify `.env` exists in project root.
-- Verify variable names match exactly:
+- Ensure variable names are exactly:
    - `GOOGLE_API_KEY`
    - `NVIDIA_API_KEY`
 
-### Connection or timeout issues
+### API/network errors
 
-- Check internet connectivity.
-- Retry the command after a few seconds.
-- For NVIDIA, confirm your key and selected model are available to your account.
+- Verify network connectivity.
+- Retry after a short delay if rate-limited.
+- Confirm your API keys are valid and model access is enabled.
 
 ## Security Notes
 
 - Keep `.env` private and never commit real API keys.
-- Use `.env.example` for shared configuration format only.
+- Commit only `.env.example` as a template.
