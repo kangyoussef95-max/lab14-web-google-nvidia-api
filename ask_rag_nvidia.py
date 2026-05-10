@@ -36,6 +36,8 @@ client = OpenAI(
 )
 
 # Setup ChromaDB with LOCAL Embeddings
+# The model used to generate embeddings is "all-MiniLM-L6-v2", which is a small but effective model for many tasks.
+# See https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 for more details.
 # This model runs on your machine. No API calls, no quotas, and very fast.
 local_ef = SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
 
