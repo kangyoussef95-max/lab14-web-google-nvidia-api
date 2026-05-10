@@ -1,11 +1,10 @@
-# Lab 14 - Web API, GenAI, and RAG Python Apps
+# Lab 14 - Web API and GenAI Python Apps
 
-This repository now contains several standalone Python applications:
+This repository contains standalone Python applications:
 
 1. REST API client example (`country-webapi.py`)
-2. Direct Google Gemini examples (simple + long-context needle-in-a-haystack)
-3. Direct NVIDIA examples (simple + long-context needle-in-a-haystack)
-4. RAG examples with local embeddings + ChromaDB (Google and NVIDIA generation)
+2. Direct Google Gemini examples
+3. Direct NVIDIA examples
 
 All scripts share one Python environment and one `requirements.txt` file.
 
@@ -14,12 +13,7 @@ All scripts share one Python environment and one `requirements.txt` file.
 - `country-webapi.py` - Country information lookup using https://restcountries.com
 - `google-genai.py` - Simple Gemini generation demo
 - `nvidia-ai.py` - Simple NVIDIA Integrate API generation demo (OpenAI-compatible client)
-- `ask_norag_google.py` - Long-context prompt test with Google (no retrieval)
-- `ask_norag_nvidia.py` - Long-context prompt test with NVIDIA (no retrieval)
-- `ask_rag_google.py` - RAG pipeline with local embeddings + ChromaDB, generation with Google
-- `ask_rag_nvidia.py` - RAG pipeline with local embeddings + ChromaDB, generation with NVIDIA
-- `docs/` - Source texts used by the demos
-- `chroma_db/` - Persistent local vector database for RAG runs
+- `docs/` - Source texts for reference
 - `requirements.txt` - Shared dependencies
 - `.env.example` - Environment variable template
 
@@ -84,26 +78,6 @@ python google-genai.py
 python nvidia-ai.py
 ```
 
-### No-RAG Long-Context Prompts
-
-```bash
-python ask_norag_google.py
-python ask_norag_nvidia.py
-```
-
-### RAG Pipelines (Local Embeddings + ChromaDB)
-
-```bash
-python ask_rag_google.py
-python ask_rag_nvidia.py
-```
-
-## Notes on RAG Scripts
-
-- RAG scripts use local sentence-transformer embeddings (`all-MiniLM-L6-v2`).
-- The first run may download the embedding model.
-- ChromaDB is persistent in `./chroma_db`, so indexing can be reused across runs.
-
 ## Troubleshooting
 
 ### Missing imports or package errors
@@ -130,11 +104,3 @@ pip install -r requirements.txt
 
 - Keep `.env` private and never commit real API keys.
 - Commit only `.env.example` as a template.
-
-
-# Free books from Project Gutenberg
-- https://www.gutenberg.org/
-# Crime and Punishment by Fyodor Dostoevsky
-- https://www.gutenberg.org/ebooks/2554
-# Huckleberry Finn by Mark Twain
-- https://www.gutenberg.org/ebooks/76
