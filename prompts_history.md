@@ -1,0 +1,7 @@
+# Prompts History
+
+Automatically captured prompt log. Entries are appended in chronological order (oldest first).
+
+### 10-05-2026 12:24
+- **Prompt**: Do not implement anything yet. Could you create a plan to transform the simple application in `chat-llm-google.py` into a chat-based LLM application that allows users to interact with Google’s GenAI API? You may need to use `client.chats.create` to enable a conversational interface that retains memory across interactions. Please ask me any clarifying questions about requirements, constraints, or design choices before proceeding. Then, produce a `docs/chat-llm-google.plan.md` file outlining the proposed implementation plan for review.
+
