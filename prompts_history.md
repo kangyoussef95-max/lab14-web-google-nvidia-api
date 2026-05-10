@@ -8,3 +8,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 10-05-2026 12:34
 - **Prompt**: go ahead, implement the plan in docs/chat-llm-google.plan.md
 
+### 10-05-2026 12:44
+- **Prompt**: create the architecture site for the chat-llm-google app.
+
