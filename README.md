@@ -130,3 +130,11 @@ pip install -r requirements.txt
 
 - Keep `.env` private and never commit real API keys.
 - Commit only `.env.example` as a template.
+
+
+# Free books from Project Gutenberg
+- https://www.gutenberg.org/
+# Crime and Punishment by Fyodor Dostoevsky
+- https://www.gutenberg.org/ebooks/2554
+# Huckleberry Finn by Mark Twain
+- https://www.gutenberg.org/ebooks/76
