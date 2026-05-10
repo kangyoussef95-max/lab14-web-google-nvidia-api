@@ -11,3 +11,6 @@ Automatically captured prompt log. Entries are appended in chronological order (
 ### 10-05-2026 12:44
 - **Prompt**: create the architecture site for the chat-llm-google app.
 
+### 10-05-2026 12:55
+- **Prompt**: can you check #file:architecture.md and figure out why there is a 'break' at line 163, inside the merdaid graph? This 'break' actually breaks the mermaid rendering. Identify the failure, and make a recommandation on how to update the architecture-graphs.agent.md (but don't modify it).
+
